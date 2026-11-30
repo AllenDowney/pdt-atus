@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.6",
+ "pdt_version": "0.2.7",
  "inputs_sha256": "42d56cc51ae6e34af60eeab67c1073177cc6ae88368d71af2e858abb6838aa30",
- "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
+ "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "atus",
  "max_tokens": 20000,
  "shards": [
