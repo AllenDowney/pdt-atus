@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.7",
- "inputs_sha256": "42d56cc51ae6e34af60eeab67c1073177cc6ae88368d71af2e858abb6838aa30",
+ "inputs_sha256": "7e848848ef23483eb1e07e238d87b89aa168b9480cc485b6f31a490aa7f23cd9",
  "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "atus",
  "spec": "0.1.0",
@@ -17,7 +17,7 @@
    "provenance_fields": 4479,
    "open_ranges": 593,
    "missing_codes": 195,
-   "numeric_code_labels": 21,
+   "numeric_code_labels": 23,
    "groups": 18
   }
  }

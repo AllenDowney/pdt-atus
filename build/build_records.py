@@ -464,6 +464,15 @@ def main():
             entry, source = docs[name]
             rec = build_variable(name, table, release, entry, source, t["variables"][name], spec,
                                  tokens[name], years[name])
+            if name == "TU20FWGT":   # rule atus_tu20_zero: 0 for the diary days the 2020 weight leaves out
+                rec["values"] = [{"code": 0, "label": "No weight: diary day from March 18 to May 9", "kind": "valid",
+                                  "origin": {"origin": "rule", "rule": "atus_tu20_zero", "rule_version": RULE_VERSION,
+                                             "source": entry and source,
+                                             "note": "The dictionary's note: TU20FWGT has \"positive values for diary "
+                                                     "dates corresponding to January 1 - March 17 or May 10 - December "
+                                                     "31\". In the data the other days hold 0 (2019: 1,466 respondents, "
+                                                     "diary dates 2019-03-18 to 2019-05-09; 2020 has none, since "
+                                                     "collection was suspended)."}}] + rec.get("values", [])
             cl = (t.get("code_lists") or {}).get(name)
             drop_missing_codes(rec, by_year[name], by_id.get(cl))
             if cl:

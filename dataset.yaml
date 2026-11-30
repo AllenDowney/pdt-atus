@@ -10,7 +10,7 @@ publisher:
   short_name: BLS
   url: "https://www.bls.gov/"
 url: "https://www.bls.gov/tus/"
-scope: "chosen to show how the time-use files work: the identifiers and weights, a few demographic, labor-force and earnings variables, minutes on every activity code in the activity summary file, and the activity file's codes, durations, times and places"
+scope: "chosen to show how the time-use files work: the identifiers and weights, a few demographic, labor-force and earnings variables, minutes on every activity code in the activity summary file, and the activity file's codes, durations, times and places. It includes four of BLS's multi-year files (respondent, activity summary, activity, replicate weights); the roster, who, ATUS-CPS, eldercare roster, case history and pandemic replicate weights files aren't included"
 description: "The ATUS measures how people in the United States spend their time. Each year, one person aged 15 or older is chosen at random from each of a sample of households that have completed their eighth and final month of Current Population Survey (CPS) interviews, and is interviewed once, by telephone, about what they did from 4 a.m. on the previous day to 4 a.m. on the interview day: each activity, how long it lasted, where they were and whom they were with. The Bureau of Labor Statistics sponsors the survey and the Census Bureau conducts it, every year since 2003. In 2020, collection was suspended from March 18 to May 9."
 citation: "U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 multi-year microdata files, https://www.bls.gov/tus/data/datafiles-0325.htm."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
@@ -41,7 +41,9 @@ dimensions:
     column: TUYEAR
     note: The year of the diary day. The multi-year files hold 2003-2025; 2020 covers only the days before March
       18 and after May 9, when data collection was suspended. In 2013 and 2025 a government shutdown left more days
-      than usual without data collection (User's Guide; BLS's notices on the 2013 and 2025 shutdowns).
+      than usual without data collection (User's Guide; BLS's notices,
+      https://www.bls.gov/tus/notices/2014/october2013shutdown.htm and
+      https://www.bls.gov/tus/notices/2026/october2025shutdown.htm).
 releases:
 - id: 2003-2025
   label: ATUS 2003-2025 multi-year microdata files
@@ -99,9 +101,12 @@ releases:
         User''s Guide ch. 7). TU20FWGT also has values for 2019, for comparing 2019 with 2020; BLS says annual
         estimates can''t be made from the 2020 data because of the two-month gap (User''s Guide §9.2). Weights count
         person-days, not persons: the sum of the weights for a quarter is the population times the days in the
-        quarter (User''s Guide §7.1), so a total over several years counts each year''s days. For standard errors,
+        quarter (User''s Guide §7.1), so a total over several years counts each year''s days. In one column: the
+        weight is TU20FWGT where TUYEAR is 2020, and TUFNWGTP otherwise; TU20FWGT is 0 for 2019 diary days from
+        March 18 to May 9. For standard errors,
         BLS gives 160 replicate weights per final weight and the formula (User''s Guide §7.5); this repository has
-        the replicates of TUFNWGTP (the replicate weights file), whose 2020 values are all -1.'
+        the replicates of TUFNWGTP (the replicate weights file), whose 2020 values are all -1; replicates for
+        TU20FWGT (2019 and 2020) are in BLS''s pandemic replicate weights file, not included here.'
   - id: summary
     label: Activity summary file
     description: >
@@ -135,8 +140,8 @@ releases:
     label: Replicate weights file
     description: >
       One row per respondent with the 160 replicate weights of TUFNWGTP (BLS's Repl0325_info.txt: "one
-      record for each respondent to the ATUS"). For 2020 every replicate is -1; BLS publishes 2020's in a
-      separate pandemic replicate weights file, not included here.
+      record for each respondent to the ATUS"). For 2020 every replicate is -1; BLS publishes replicates for
+      TU20FWGT (2019 and 2020) in a separate pandemic replicate weights file, not included here.
     sources:
     - atus-0325-replicates
     key:

@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.2.7",
- "inputs_sha256": "42d56cc51ae6e34af60eeab67c1073177cc6ae88368d71af2e858abb6838aa30",
+ "inputs_sha256": "7e848848ef23483eb1e07e238d87b89aa168b9480cc485b6f31a490aa7f23cd9",
  "generator_sha256": "51ee29c7fe01cff38a99fa945fed4206710ce9fe23c8c5eed12521755b89fc5d",
  "dataset": "atus",
  "max_tokens": 20000,
@@ -29,7 +29,7 @@
      "path": "shards/table/2003-2025-respondent.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 4572
+     "tokens": 4739
     },
     {
      "path": "shards/table/2003-2025-respondent.txt",
@@ -62,44 +62,44 @@
     {
      "path": "shards/table/2003-2025-summary.part1.jsonl",
      "form": "jsonl",
-     "variables": 71,
-     "tokens": 19486
+     "variables": 70,
+     "tokens": 19405
     },
     {
      "path": "shards/table/2003-2025-summary.part2.jsonl",
      "form": "jsonl",
      "variables": 77,
-     "tokens": 19495
+     "tokens": 19475
     },
     {
      "path": "shards/table/2003-2025-summary.part3.jsonl",
      "form": "jsonl",
      "variables": 77,
-     "tokens": 19460
+     "tokens": 19479
     },
     {
      "path": "shards/table/2003-2025-summary.part4.jsonl",
      "form": "jsonl",
      "variables": 77,
-     "tokens": 19388
+     "tokens": 19371
     },
     {
      "path": "shards/table/2003-2025-summary.part5.jsonl",
      "form": "jsonl",
      "variables": 77,
-     "tokens": 19338
+     "tokens": 19359
     },
     {
      "path": "shards/table/2003-2025-summary.part6.jsonl",
      "form": "jsonl",
      "variables": 72,
-     "tokens": 19455
+     "tokens": 19451
     },
     {
      "path": "shards/table/2003-2025-summary.part7.jsonl",
      "form": "jsonl",
-     "variables": 5,
-     "tokens": 1402
+     "variables": 6,
+     "tokens": 1650
     },
     {
      "path": "shards/table/2003-2025-summary.part1.txt",
