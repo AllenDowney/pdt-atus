@@ -20,17 +20,21 @@ citation: "U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 
 terms:
   url: https://www.bls.gov/opub/copyright-information.htm
   summary: >
-    BLS's copyright page (https://www.bls.gov/opub/copyright-information.htm, read 2026-11-20) says
-    "everything that we publish, both in hard copy and electronically, is in the public domain, except for
-    previously copyrighted photographs and illustrations" and "You are free to use our public domain
-    material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as
-    the source." No ATUS page read states other terms of use for the microdata.
+    BLS's copyright page (https://www.bls.gov/opub/copyright-information.htm, read 2026-11-20) asks users to
+    cite the Bureau of Labor Statistics as the source. No ATUS page read states other terms of use for the
+    microdata.
+  basis: >
+    BLS publishes the ATUS files and documentation, and its copyright page (read 2026-11-20) says "everything
+    that we publish, both in hard copy and electronically, is in the public domain, except for previously
+    copyrighted photographs and illustrations" and "You are free to use our public domain material without
+    specific permission, although we do ask that you cite the Bureau of Labor Statistics as the source." So the
+    data, the documentation and pdt-atus's records of them may be shared, citing BLS. Decided 2026-11-29.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
-  reviewed_on: '2026-11-20'
+  reviewed_on: '2026-11-29'
 dimensions:
   wave:
     label: year
