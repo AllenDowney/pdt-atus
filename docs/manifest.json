@@ -1,11 +1,12 @@
 {
- "pdt_version": "0.2.1",
- "inputs_sha256": "dd7f943f92d0674b8ff9d7c7670bc5b1e557c54dbeddeb9f0eb2015dc4e26c3f",
- "generator_sha256": "5bd837fcfa83e3bb04c37847b6e1662f093b130380ce5a4ef1067334b670c30d",
+ "pdt_version": "0.2.6",
+ "inputs_sha256": "353f0139a385a5c487d44e6db6d4acb3b64c3354e5c4f2e64a7e8688da221127",
+ "generator_sha256": "2fcd048f45b3dea8a69792e087e403eaa4d25e6b00d13b71730d62c9c9357e63",
  "dataset": "atus",
  "files": [
   ".nojekyll",
   "about.html",
+  "groups.html",
   "groups/activity-01.html",
   "groups/activity-02.html",
   "groups/activity-03.html",
@@ -32,6 +33,7 @@
   "search-index.js",
   "style.css",
   "using.html",
+  "variables.html",
   "variables/activity/TEWHERE.html",
   "variables/activity/TRCODEP.html",
   "variables/activity/TRTIER1P.html",

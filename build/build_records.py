@@ -334,6 +334,15 @@ def build_variable(name, table, release, entry, source, measure, spec, tokens, y
         record["valid_range"] = {"min": entry["min"], "max": entry["max"],
                                  "note": "The dictionary's Min Value and Max Value."}
         fields["valid_range"] = {"origin": "publisher", "source": source}
+        top = re.search(r"Subject to topcoding[^.]*\.(?:[^.]*topcod[^.]*\.)*", " ".join(entry["notes"].split()))
+        if top:   # the note says the variable is top-coded
+            record["valid_range"]["top_coded"] = True
+            record["valid_range"]["note"] += " The dictionary's note: \"" + top.group(0).strip() + "\""
+    m = re.search(r"\((\d+) implied decimals?\)", record.get("label", ""), re.I)
+    if m:
+        record["implied_decimals"] = int(m.group(1))
+        fields["implied_decimals"] = {"origin": "publisher", "source": source,
+                                      "note": "The dictionary's label: \"" + m.group(0) + "\"."}
     record["availability"] = [{"wave": y, "n": n} for y, n in sorted(years.items())]
     fields["availability"] = {"origin": "data_file", "source": dat,
                               "note": "The year is TUYEAR, or the first four digits of TUCASEID in the activity file; "
@@ -348,10 +357,11 @@ def build_activity_column(code, lex, table, release, spec, tokens, years):
     spent on lexicon code <code> (Sum0325_info.txt in atussum-0325.zip)."""
     dat = data_source(table)
     rule = {"origin": "rule", "rule": "atus_summary_from_lexicon", "rule_version": RULE_VERSION, "source": dat,
-            "note": "Sum0325_info.txt: 'The variable names identify activities by their 6-digit codes. The letter \"t\" "
-                    "precedes the 6-digit codes.' The label is the code's label in the 2003-25 lexicon."}
+            "note": "Sum0325_info.txt: the file holds \"the total number of minutes that each respondent spent doing "
+                    "each 6-digit activity\", and \"The variable names identify activities by their 6-digit codes. The "
+                    "letter 't' precedes the 6-digit codes.\" The label is the code's label in the 2003-25 lexicon."}
     record = {"dataset": DATASET, "release": release, "table": table, "name": f"t{code}", "label": lex["label"],
-              "measure": "continuous", "variable_type": "recode", "units": "minutes"}
+              "measure": "continuous", "variable_type": "computed", "units": "minutes"}
     st = storage_type(tokens)
     if st:
         record["storage_type"] = st

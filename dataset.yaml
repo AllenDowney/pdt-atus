@@ -4,11 +4,14 @@ standard_version: "0.1"
 id: atus
 kind: survey   # STANDARD.md §2.1: survey, administrative or portal
 title: "American Time Use Survey (ATUS)"
+short_title: ATUS
 publisher:
   name: "U.S. Bureau of Labor Statistics (BLS)"
+  short_name: BLS
   url: "https://www.bls.gov/"
 url: "https://www.bls.gov/tus/"
-description: "BLS\u0027s survey of how Americans aged 15 and over spend their time, from a 24-hour time diary, conducted by the Census Bureau since 2003 with households leaving the Current Population Survey."
+scope: "chosen to show how the time-use files work: the identifiers and weights, a few demographic, labor-force and earnings variables, minutes on every activity code in the activity summary file, and the activity file's codes, durations, times and places"
+description: "The ATUS measures how people in the United States spend their time. Each year, one person aged 15 or older is chosen at random from each of a sample of households that have completed their eighth and final month of Current Population Survey (CPS) interviews, and is interviewed once, by telephone, about everything they did on the previous day: each activity, where they were and whom they were with. The Bureau of Labor Statistics sponsors the survey and the Census Bureau conducts it, every year since 2003. In 2020, collection was suspended from March 18 to May 9."
 citation: "U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 multi-year microdata files, https://www.bls.gov/tus/data/datafiles-0325.htm."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -16,21 +19,18 @@ citation: "U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 
 # shipping anything that depends on it.
 terms:
   url: https://www.bls.gov/opub/copyright-information.htm
-  summary: 'What BLS says (read 2026-11-20): its copyright page,
-    https://www.bls.gov/opub/copyright-information.htm, says "everything that we publish, both in hard copy and
-    electronically, is in the public domain, except for previously copyrighted photographs and illustrations" and
-    "You are free to use our public domain material without specific permission, although we do ask that you cite
-    the Bureau of Labor Statistics as the source." No ATUS page states other terms of use for the microdata. Separately,
-    BLS''s terms (https://www.bls.gov/bls/blsterms.htm) reserve "the right to block robots that do not contain information
-    that can be used to contact the owner": that limits how files are fetched, not how they are used, and is why
-    every source is downloaded by hand.'
+  summary: >
+    BLS's copyright page (https://www.bls.gov/opub/copyright-information.htm, read 2026-11-20) says
+    "everything that we publish, both in hard copy and electronically, is in the public domain, except for
+    previously copyrighted photographs and illustrations" and "You are free to use our public domain
+    material without specific permission, although we do ask that you cite the Bureau of Labor Statistics as
+    the source." No ATUS page read states other terms of use for the microdata.
   data: ship
   documentation: ship
   metadata: ship
   llm_processing: allowed
   reviewed_by: Allen Downey
   reviewed_on: '2026-11-20'
-  notice: 'Source: U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 multi-year files. BLS data are in the public domain; BLS asks to be cited as the source.'
 dimensions:
   wave:
     label: year
@@ -60,7 +60,11 @@ releases:
   - atus-users-guide
   tables:
   - id: respondent
-    label: 'Respondent file: one record per respondent'
+    label: Respondent file
+    description: >
+      One row per ATUS respondent (258,954 in 2003-2025): the diary day, the weights, and the respondent's
+      labor force status, earnings and time spent alone or with others. Every respondent also has a row in
+      the activity summary file and the replicate weights file, with the same TUCASEID.
     sources:
     - atus-0325-respondent
     key:
@@ -81,8 +85,7 @@ releases:
         method: fay
         fay_factor: 0.5
         note: 'Replicate weights TUFNWGTP001-TUFNWGTP160, one row per respondent; they''re the replicates of TUFNWGTP (Repl0325_info.txt). The User''s Guide (§7.5,
-          p. 44) calls the method "a modified balanced half-sample method of replication, developed in the 1980s
-          by Robert Fay" and gives Var(Y0) = 4/160 * sum over i of (Yi - Y0)^2. The factor 0.5 is derived, not stated:
+          p. 44) calls the method "a modified balanced half-sample method of replication" (Fay''s method) and gives Var(Y0) = 4/160 * sum over i of (Yi - Y0)^2. The factor 0.5 is derived, not stated:
           for Fay''s method the multiplier is 1/(R(1-k)^2), and 4/R means k = 0.5. The file has no replicate weights
           for 2020 (every value is -1); the 2020 replicates are in BLS''s pandemic replicate weights file (2019-2020),
           not used here.'
@@ -90,7 +93,11 @@ releases:
         User''s Guide ch. 7). Weights count person-days, not persons: the sum of the weights for a quarter is the
         population times the days in the quarter (User''s Guide §7.1).'
   - id: summary
-    label: 'Activity summary file: one record per respondent, with minutes on each activity code'
+    label: Activity summary file
+    description: >
+      One row per respondent: demographics, the diary day, the weights, and a column for each 6-digit
+      activity code in BLS's 2003-2025 lexicon (t010101 for code 010101, sleeping) giving "the total number of
+      minutes" the respondent spent on it that day (BLS's Sum0325_info.txt).
     sources:
     - atus-0325-summary
     key:
@@ -101,7 +108,11 @@ releases:
       table: respondent
     design: *id001
   - id: activity
-    label: 'Activity file: one record per activity in the diary'
+    label: Activity file
+    description: >
+      One row per activity in a respondent's diary day (4,994,172 rows): its activity code and tiers, how
+      long it lasted, when it started and stopped, and where it happened. TUACTIVITY_N numbers the
+      activities within each respondent's day. It has no weights of its own.
     sources:
     - atus-0325-activity
     key:
@@ -111,7 +122,11 @@ releases:
     design:
       note: 'No weights: join to `respondent` (or `summary`) on TUCASEID and use its weight.'
   - id: replicates
-    label: 'Replicate weights file: 160 replicates of TUFNWGTP per respondent'
+    label: Replicate weights file
+    description: >
+      One row per respondent with the 160 replicate weights of TUFNWGTP (BLS's Repl0325_info.txt: "one
+      record for each respondent to the ATUS"). For 2020 every replicate is -1; BLS publishes 2020's in a
+      separate pandemic replicate weights file, not included here.
     sources:
     - atus-0325-replicates
     key:
