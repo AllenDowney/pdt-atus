@@ -214,7 +214,7 @@ def is_general(token):
     return bool(GENERAL_TOKEN.fullmatch(token))
 
 
-def scan(table, names):
+def scan(table, names, detail=()):
     """Read a table's columns as text, row by row: header, {name: Counter(token)}, {name: Counter(year)}, rows.
 
     Tokens are kept as written ("010201", "04:00:00", "-1"). The year is TUYEAR when the table
@@ -230,6 +230,7 @@ def scan(table, names):
             cidx = header.index("TUCASEID")
             tokens = {n: collections.Counter() for n in names}
             years = {n: collections.Counter() for n in names}
+            by_year = {n: collections.Counter() for n in detail}   # (token, year) counts, for code variables
             rows = 0
             for row in reader:
                 rows += 1
@@ -239,7 +240,22 @@ def scan(table, names):
                     tokens[n][t] += 1
                     if t != "" and not is_general(t):
                         years[n][year] += 1
-    return header, tokens, years, rows
+                        if n in by_year:
+                            by_year[n][(t, year)] += 1
+    return header, tokens, years, rows, by_year
+
+
+def drop_missing_codes(record, by_year, code_list=None):
+    """Availability counts values, so a code the record or its code list classifies as missing (the
+    lexicon's tier 50, Data Codes, in TRCODEP and its tiers) is taken out of each year's n."""
+    listed = (code_list or {}).get("codes") or []
+    missing = {str(v["code"]) for v in record.get("values", []) + listed if v.get("kind") != "valid"}
+    if not missing:
+        return
+    for a in record["availability"]:
+        a["n"] -= sum(k for (tok, y), k in by_year.items() if y == a["wave"] and tok in missing)
+    record["provenance"]["fields"]["availability"]["note"] += (
+        " Codes classified as missing (" + ", ".join(sorted(missing)) + ") aren't counted.")
 
 
 # ---------------------------------------------------------------- build
@@ -439,7 +455,7 @@ def main():
         rep = t.get("replicate_weights")
         reps = [f"{rep['prefix']}{i:03d}" for i in range(1, rep["n"] + 1)] if rep else []
         acts = list(lex) if t.get("activity_columns") else []
-        header, tokens, years, rows = scan(table, names + [f"t{c}" for c in acts] + reps)
+        header, tokens, years, rows, by_year = scan(table, names + [f"t{c}" for c in acts] + reps, detail=names)
         undocumented = [c for c in header if c not in docs and not re.fullmatch(r"t\d{6}", c) and c not in reps]
         report += [f"## {table}", "", f"- {rows:,} rows, {len(header)} columns; records: {len(names) + len(acts) + len(reps)}",
                    f"- Columns the dictionaries don't document: {undocumented or 'none'}", ""]
@@ -449,6 +465,7 @@ def main():
             rec = build_variable(name, table, release, entry, source, t["variables"][name], spec,
                                  tokens[name], years[name])
             cl = (t.get("code_lists") or {}).get(name)
+            drop_missing_codes(rec, by_year[name], by_id.get(cl))
             if cl:
                 rec["code_list"] = cl
                 rec["provenance"]["fields"]["code_list"] = {

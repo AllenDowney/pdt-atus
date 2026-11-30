@@ -11,7 +11,7 @@ publisher:
   url: "https://www.bls.gov/"
 url: "https://www.bls.gov/tus/"
 scope: "chosen to show how the time-use files work: the identifiers and weights, a few demographic, labor-force and earnings variables, minutes on every activity code in the activity summary file, and the activity file's codes, durations, times and places"
-description: "The ATUS measures how people in the United States spend their time. Each year, one person aged 15 or older is chosen at random from each of a sample of households that have completed their eighth and final month of Current Population Survey (CPS) interviews, and is interviewed once, by telephone, about everything they did on the previous day: each activity, where they were and whom they were with. The Bureau of Labor Statistics sponsors the survey and the Census Bureau conducts it, every year since 2003. In 2020, collection was suspended from March 18 to May 9."
+description: "The ATUS measures how people in the United States spend their time. Each year, one person aged 15 or older is chosen at random from each of a sample of households that have completed their eighth and final month of Current Population Survey (CPS) interviews, and is interviewed once, by telephone, about what they did from 4 a.m. on the previous day to 4 a.m. on the interview day: each activity, how long it lasted, where they were and whom they were with. The Bureau of Labor Statistics sponsors the survey and the Census Bureau conducts it, every year since 2003. In 2020, collection was suspended from March 18 to May 9."
 citation: "U.S. Bureau of Labor Statistics, American Time Use Survey, 2003-2025 multi-year microdata files, https://www.bls.gov/tus/data/datafiles-0325.htm."
 # Terms are decided by a person, never by an agent or this template (STANDARD.md §8).
 # Quote what the terms pages say in `summary`, then have a person set each field
@@ -36,7 +36,8 @@ dimensions:
     label: year
     column: TUYEAR
     note: The year of the diary day. The multi-year files hold 2003-2025; 2020 covers only the days before March
-      18 and after May 9, when data collection was suspended.
+      18 and after May 9, when data collection was suspended. In 2013 and 2025 a government shutdown left more days
+      than usual without data collection (User's Guide; BLS's notices on the 2013 and 2025 shutdowns).
 releases:
 - id: 2003-2025
   label: ATUS 2003-2025 multi-year microdata files
@@ -64,7 +65,8 @@ releases:
     description: >
       One row per ATUS respondent (258,954 in 2003-2025): the diary day, the weights, and the respondent's
       labor force status, earnings and time spent alone or with others. Every respondent also has a row in
-      the activity summary file and the replicate weights file, with the same TUCASEID.
+      the activity summary file and the replicate weights file, with the same TUCASEID (in 2020 the
+      replicate weights are all -1).
     sources:
     - atus-0325-respondent
     key:
@@ -76,7 +78,7 @@ releases:
         note: The ATUS final weight, 2006 method; -1 in 2020.
       - name: TU20FWGT
         waves: [2020]
-        note: The 2020 weight; it also has values in 2019, for pooling 2019 and 2020 (dictionary).
+        note: The 2020 weight. BLS also created it for 2019, "to facilitate analyses with 2019 data" (User's Guide §9.2).
       replicates:
         table: replicates
         key: [TUCASEID]
@@ -90,8 +92,12 @@ releases:
           for 2020 (every value is -1); the 2020 replicates are in BLS''s pandemic replicate weights file (2019-2020),
           not used here.'
       note: 'The weight is TUFNWGTP for every year except 2020, where it is -1; for 2020 use TU20FWGT (dictionary;
-        User''s Guide ch. 7). Weights count person-days, not persons: the sum of the weights for a quarter is the
-        population times the days in the quarter (User''s Guide §7.1).'
+        User''s Guide ch. 7). TU20FWGT also has values for 2019, for comparing 2019 with 2020; BLS says annual
+        estimates can''t be made from the 2020 data because of the two-month gap (User''s Guide §9.2). Weights count
+        person-days, not persons: the sum of the weights for a quarter is the population times the days in the
+        quarter (User''s Guide §7.1), so a total over several years counts each year''s days. For standard errors,
+        BLS gives 160 replicate weights per final weight and the formula (User''s Guide §7.5); this repository has
+        the replicates of TUFNWGTP (the replicate weights file), whose 2020 values are all -1.'
   - id: summary
     label: Activity summary file
     description: >
