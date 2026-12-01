@@ -31,6 +31,8 @@ BLS says what it publishes is in the public domain and asks to be cited as the s
 
 ## How to get the data
 
+Start with [`USING.md`](USING.md): install the shared library and `load` variables by name, every release stacked, with a report of where each column came from.
+
 The files are listed in [`sources.yaml`](sources.yaml), with where to get each and its checksum. bls.gov refuses scripts that don't identify a contact, so download them in a browser into `data/raw/2003-2025/` (each source's `manual_steps`).
 
 ## How to use the metadata

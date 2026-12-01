@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.2.9",
- "inputs_sha256": "7e848848ef23483eb1e07e238d87b89aa168b9480cc485b6f31a490aa7f23cd9",
- "generator_sha256": "66a2234668c0ed9c3571650d832d9a37d624782b219ce67d24fcb7c8c2df62b0",
+ "pdt_version": "0.2.15",
+ "inputs_sha256": "90a45add1b301091b9eed875fead6eca81511f911f2d0d29e846c8173dd62cfb",
+ "generator_sha256": "ef7c7df8b70c95d45792d6ad99e229093f75c627052a969f8c0c18056666a868",
  "dataset": "atus",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2003-2025-respondent.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 4739
+     "tokens": 4740
     },
     {
      "path": "shards/table/2003-2025-respondent.txt",
@@ -69,7 +69,7 @@
      "path": "shards/table/2003-2025-summary.part2.jsonl",
      "form": "jsonl",
      "variables": 77,
-     "tokens": 19475
+     "tokens": 19476
     },
     {
      "path": "shards/table/2003-2025-summary.part3.jsonl",
@@ -111,7 +111,7 @@
      "path": "shards/table/2003-2025-summary.part2.txt",
      "form": "txt",
      "variables": 33,
-     "tokens": 2098
+     "tokens": 2099
     }
    ]
   },
@@ -224,7 +224,7 @@
      "path": "shards/subject/01-personal-care-activities.jsonl",
      "form": "jsonl",
      "variables": 12,
-     "tokens": 3084
+     "tokens": 3085
     },
     {
      "path": "shards/subject/01-personal-care-activities.txt",
@@ -257,7 +257,7 @@
      "path": "shards/subject/02-household-activities.jsonl",
      "form": "jsonl",
      "variables": 32,
-     "tokens": 8108
+     "tokens": 8109
     },
     {
      "path": "shards/subject/02-household-activities.txt",
@@ -461,7 +461,7 @@
      "path": "shards/subject/08-professional-personal-care-services.txt",
      "form": "txt",
      "variables": 26,
-     "tokens": 1256
+     "tokens": 1257
     }
    ]
   },
@@ -554,13 +554,13 @@
      "path": "shards/subject/11-eating-and-drinking.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1399
+     "tokens": 1400
     },
     {
      "path": "shards/subject/11-eating-and-drinking.txt",
      "form": "txt",
      "variables": 5,
-     "tokens": 367
+     "tokens": 368
     }
    ]
   },
@@ -659,7 +659,7 @@
      "path": "shards/subject/14-religious-and-spiritual-activities.txt",
      "form": "txt",
      "variables": 6,
-     "tokens": 433
+     "tokens": 434
     }
    ]
   },
@@ -758,7 +758,7 @@
      "path": "shards/subject/18-traveling.txt",
      "form": "txt",
      "variables": 53,
-     "tokens": 3501
+     "tokens": 3502
     }
    ]
   },
@@ -796,5 +796,12 @@
    ]
   }
  ],
- "release_shards": 12
+ "release_shards": 12,
+ "using": [
+  "USING.md",
+  ".github/ISSUE_TEMPLATE/config.yml",
+  ".github/ISSUE_TEMPLATE/data-problem.yml",
+  ".github/ISSUE_TEMPLATE/link-problem.yml",
+  ".github/ISSUE_TEMPLATE/request.yml"
+ ]
 }
