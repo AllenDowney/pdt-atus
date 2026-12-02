@@ -1,7 +1,7 @@
 {
- "pdt_version": "0.3.2",
- "inputs_sha256": "90a45add1b301091b9eed875fead6eca81511f911f2d0d29e846c8173dd62cfb",
- "generator_sha256": "a960332552d78033c3b466d28999c233df687f01464ba183a6693141f561a91e",
+ "pdt_version": "0.4.0",
+ "inputs_sha256": "9e398fc0e808702567e6d14451095443370ffa4138fbd067626f7aa404779bdb",
+ "generator_sha256": "e843f153432dd2d3b1c42ea05ecdd7c6f08e2404597e69466196f25343d97250",
  "dataset": "atus",
  "max_tokens": 20000,
  "shards": [
@@ -29,7 +29,7 @@
      "path": "shards/table/2003-2025-respondent.jsonl",
      "form": "jsonl",
      "variables": 15,
-     "tokens": 4739
+     "tokens": 4815
     },
     {
      "path": "shards/table/2003-2025-respondent.txt",
@@ -62,44 +62,44 @@
     {
      "path": "shards/table/2003-2025-summary.part1.jsonl",
      "form": "jsonl",
-     "variables": 70,
-     "tokens": 19405
+     "variables": 69,
+     "tokens": 19476
     },
     {
      "path": "shards/table/2003-2025-summary.part2.jsonl",
      "form": "jsonl",
-     "variables": 77,
-     "tokens": 19475
+     "variables": 75,
+     "tokens": 19313
     },
     {
      "path": "shards/table/2003-2025-summary.part3.jsonl",
      "form": "jsonl",
-     "variables": 77,
-     "tokens": 19479
+     "variables": 75,
+     "tokens": 19309
     },
     {
      "path": "shards/table/2003-2025-summary.part4.jsonl",
      "form": "jsonl",
-     "variables": 77,
-     "tokens": 19371
+     "variables": 76,
+     "tokens": 19469
     },
     {
      "path": "shards/table/2003-2025-summary.part5.jsonl",
      "form": "jsonl",
-     "variables": 77,
-     "tokens": 19359
+     "variables": 76,
+     "tokens": 19435
     },
     {
      "path": "shards/table/2003-2025-summary.part6.jsonl",
      "form": "jsonl",
-     "variables": 72,
-     "tokens": 19451
+     "variables": 71,
+     "tokens": 19409
     },
     {
      "path": "shards/table/2003-2025-summary.part7.jsonl",
      "form": "jsonl",
-     "variables": 6,
-     "tokens": 1650
+     "variables": 14,
+     "tokens": 3841
     },
     {
      "path": "shards/table/2003-2025-summary.part1.txt",
@@ -139,19 +139,19 @@
      "path": "shards/table/2003-2025-activity.part1.jsonl",
      "form": "jsonl",
      "variables": 2,
-     "tokens": 476
+     "tokens": 487
     },
     {
      "path": "shards/table/2003-2025-activity.part2.jsonl",
      "form": "jsonl",
      "variables": 1,
-     "tokens": 32152
+     "tokens": 32157
     },
     {
      "path": "shards/table/2003-2025-activity.part3.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 4529
+     "tokens": 4556
     },
     {
      "path": "shards/table/2003-2025-activity.txt",
@@ -184,14 +184,14 @@
     {
      "path": "shards/table/2003-2025-replicates.part1.jsonl",
      "form": "jsonl",
-     "variables": 144,
-     "tokens": 19417
+     "variables": 139,
+     "tokens": 19373
     },
     {
      "path": "shards/table/2003-2025-replicates.part2.jsonl",
      "form": "jsonl",
-     "variables": 17,
-     "tokens": 2404
+     "variables": 22,
+     "tokens": 3173
     },
     {
      "path": "shards/table/2003-2025-replicates.txt",
@@ -224,7 +224,7 @@
      "path": "shards/subject/01-personal-care-activities.jsonl",
      "form": "jsonl",
      "variables": 12,
-     "tokens": 3084
+     "tokens": 3138
     },
     {
      "path": "shards/subject/01-personal-care-activities.txt",
@@ -257,7 +257,7 @@
      "path": "shards/subject/02-household-activities.jsonl",
      "form": "jsonl",
      "variables": 32,
-     "tokens": 8108
+     "tokens": 8252
     },
     {
      "path": "shards/subject/02-household-activities.txt",
@@ -290,7 +290,7 @@
      "path": "shards/subject/03-caring-for-helping-household-hh-members.jsonl",
      "form": "jsonl",
      "variables": 33,
-     "tokens": 8407
+     "tokens": 8555
     },
     {
      "path": "shards/subject/03-caring-for-helping-household-hh-members.txt",
@@ -323,7 +323,7 @@
      "path": "shards/subject/04-caring-for-helping-nonhousehold-nonhh-members.jsonl",
      "form": "jsonl",
      "variables": 37,
-     "tokens": 9462
+     "tokens": 9628
     },
     {
      "path": "shards/subject/04-caring-for-helping-nonhousehold-nonhh-members.txt",
@@ -356,7 +356,7 @@
      "path": "shards/subject/05-work-work-related-activities.jsonl",
      "form": "jsonl",
      "variables": 20,
-     "tokens": 5185
+     "tokens": 5275
     },
     {
      "path": "shards/subject/05-work-work-related-activities.txt",
@@ -389,7 +389,7 @@
      "path": "shards/subject/06-education.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 4668
+     "tokens": 4749
     },
     {
      "path": "shards/subject/06-education.txt",
@@ -422,7 +422,7 @@
      "path": "shards/subject/07-consumer-purchases.jsonl",
      "form": "jsonl",
      "variables": 11,
-     "tokens": 2856
+     "tokens": 2905
     },
     {
      "path": "shards/subject/07-consumer-purchases.txt",
@@ -455,7 +455,7 @@
      "path": "shards/subject/08-professional-personal-care-services.jsonl",
      "form": "jsonl",
      "variables": 26,
-     "tokens": 6646
+     "tokens": 6763
     },
     {
      "path": "shards/subject/08-professional-personal-care-services.txt",
@@ -488,7 +488,7 @@
      "path": "shards/subject/09-household-services.jsonl",
      "form": "jsonl",
      "variables": 18,
-     "tokens": 4639
+     "tokens": 4720
     },
     {
      "path": "shards/subject/09-household-services.txt",
@@ -521,7 +521,7 @@
      "path": "shards/subject/10-government-services-civic-obligations.jsonl",
      "form": "jsonl",
      "variables": 12,
-     "tokens": 3195
+     "tokens": 3249
     },
     {
      "path": "shards/subject/10-government-services-civic-obligations.txt",
@@ -554,7 +554,7 @@
      "path": "shards/subject/11-eating-and-drinking.jsonl",
      "form": "jsonl",
      "variables": 5,
-     "tokens": 1399
+     "tokens": 1422
     },
     {
      "path": "shards/subject/11-eating-and-drinking.txt",
@@ -587,7 +587,7 @@
      "path": "shards/subject/12-socializing-relaxing-and-leisure.jsonl",
      "form": "jsonl",
      "variables": 31,
-     "tokens": 7865
+     "tokens": 8004
     },
     {
      "path": "shards/subject/12-socializing-relaxing-and-leisure.txt",
@@ -617,10 +617,16 @@
    "count": 77,
    "files": [
     {
-     "path": "shards/subject/13-sports-exercise-recreation.jsonl",
+     "path": "shards/subject/13-sports-exercise-recreation.part1.jsonl",
      "form": "jsonl",
-     "variables": 77,
-     "tokens": 19200
+     "variables": 76,
+     "tokens": 19296
+    },
+    {
+     "path": "shards/subject/13-sports-exercise-recreation.part2.jsonl",
+     "form": "jsonl",
+     "variables": 1,
+     "tokens": 389
     },
     {
      "path": "shards/subject/13-sports-exercise-recreation.txt",
@@ -653,7 +659,7 @@
      "path": "shards/subject/14-religious-and-spiritual-activities.jsonl",
      "form": "jsonl",
      "variables": 6,
-     "tokens": 1719
+     "tokens": 1746
     },
     {
      "path": "shards/subject/14-religious-and-spiritual-activities.txt",
@@ -686,7 +692,7 @@
      "path": "shards/subject/15-volunteer-activities.jsonl",
      "form": "jsonl",
      "variables": 24,
-     "tokens": 6183
+     "tokens": 6291
     },
     {
      "path": "shards/subject/15-volunteer-activities.txt",
@@ -719,7 +725,7 @@
      "path": "shards/subject/16-telephone-calls.jsonl",
      "form": "jsonl",
      "variables": 9,
-     "tokens": 2448
+     "tokens": 2489
     },
     {
      "path": "shards/subject/16-telephone-calls.txt",
@@ -752,7 +758,7 @@
      "path": "shards/subject/18-traveling.jsonl",
      "form": "jsonl",
      "variables": 53,
-     "tokens": 14553
+     "tokens": 14792
     },
     {
      "path": "shards/subject/18-traveling.txt",
@@ -785,7 +791,7 @@
      "path": "shards/subject/50-data-codes.jsonl",
      "form": "jsonl",
      "variables": 7,
-     "tokens": 1894
+     "tokens": 1925
     },
     {
      "path": "shards/subject/50-data-codes.txt",

@@ -46,6 +46,7 @@ dimensions:
       https://www.bls.gov/tus/notices/2026/october2025shutdown.htm).
 releases:
 - id: 2003-2025
+  kind: cumulative
   label: ATUS 2003-2025 multi-year microdata files
   status: current
   sources:

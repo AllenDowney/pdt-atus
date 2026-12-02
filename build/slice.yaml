@@ -97,3 +97,16 @@ data_codes:
   "500106": [dk]            # Gap/can't remember
   "500107": [uncodeable]    # Unable to code activity at 1st tier
   "509989": [unspecified]   # Data codes, n.e.c.*
+
+# Roles by hand (STANDARD.md §4.1), for the variables rule atus_role's naming conventions don't decide: the
+# ones whose second letter is U ("collected or assigned during the interview"), and one edited variable that
+# BLS's description says is computed. Added 2026-12-02 (Task 82).
+roles:
+  TUYEAR: {role: administrative, note: "The year of the diary day, assigned by the interview."}
+  TUMONTH: {role: administrative, note: "The month of the diary day, assigned by the interview."}
+  TUDIARYDATE: {role: administrative, note: "The date of the diary day, assigned by the interview."}
+  TUDIARYDAY: {role: administrative, note: "The day of the week of the diary day, assigned by the interview."}
+  TUSTARTTIM: {role: answer, note: "When the activity started, as the respondent reported it in the diary."}
+  TUSTOPTIME: {role: answer, note: "When the activity stopped, as the respondent reported it in the diary."}
+  TUACTDUR24: {role: recode, note: "Computed from the start and stop times: \"Duration of activity in minutes (last activity truncated at 4:00 a.m.)\"."}
+  TEHRUSLT: {role: recode, note: "BLS's description: \"total hours usually worked per week (sum of TEHRUSL1 and TEHRUSL2)\"."}

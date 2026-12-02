@@ -20,6 +20,7 @@ Where each field comes from (STANDARD.md §3):
 - variable type: rule atus_variable_type, from BLS's naming conventions
 - codes a note declares ("-4 (Hours vary) is also valid for TEHRUSLT"): rule atus_codes_from_notes
 - measure: build/slice.yaml (hand)
+- role: rule atus_role, from BLS's naming conventions, or build/slice.yaml's `roles` (hand)
 - code lists (metadata/code_lists.jsonl): the 2003-2025 coding lexicon, lexiconnoex0325.pdf:
   6-digit codes, second-tier and first-tier codes, labels, and its Notes column (read by
   position: build/atus_lexicon.py); tier 50, "Data Codes", typed missing by rule atus_data_codes
@@ -443,6 +444,35 @@ def check(record, tokens, lists):
     return out
 
 
+def atus_role(rec, spec, reps):
+    """The record's role (STANDARD.md §4.1): build/slice.yaml's `roles` (hand) first, else rule atus_role, from
+    BLS's naming conventions (the interview dictionary, "ATUS Naming Conventions and Definitions", and the
+    ATUS-CPS dictionary's):
+    - identifier: measure identifier (the files' keys); weight: measure weight; design: the replicate weights;
+    - recode: a second letter R ("calculated by the processing system from a combination of other variables",
+      RT the summary variables), and the summary file's activity columns ("the total number of minutes");
+    - answer: question text, a second letter E ("gone through an editing process"; the value collected, or
+      allocated where it was blank, don't know or refused), or a CPS person variable (first letter P);
+    - administrative: a CPS geography variable (first letter G), attached to the household's location."""
+    name = rec["name"]
+    hand = (spec.get("roles") or {}).get(name)
+    if hand:
+        return hand["role"]
+    if rec.get("measure") == "identifier":
+        return "identifier"
+    if name in reps:
+        return "design"
+    if rec.get("measure") == "weight":
+        return "weight"
+    if re.fullmatch(r"t\d{6}", name) or (len(name) > 1 and name[1] == "R"):
+        return "recode"
+    if rec.get("questions") or name[:2] == "TE" or name[0] == "P":
+        return "answer"
+    if name[0] == "G":
+        return "administrative"
+    raise SystemExit(f"atus_role: no rule or hand role for {rec['table']} {name}; add it to slice.yaml's roles")
+
+
 def main():
     spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     release = spec["release"]
@@ -499,6 +529,8 @@ def main():
                                "origin": {"origin": "publisher", "source": LEXICON,
                                           "note": "The lexicon's first-tier category: the summary's activity columns "
                                                   "whose codes start with these two digits."}})
+        for rec in records:
+            rec["role"] = atus_role(rec, spec, reps)
         write_jsonl(META / "releases" / release / table / "variables.jsonl", records)
         total += len(records)
     write_jsonl(META / "code_lists.jsonl", lists)
