@@ -457,19 +457,28 @@ def atus_role(rec, spec, reps):
     name = rec["name"]
     hand = (spec.get("roles") or {}).get(name)
     if hand:
-        return hand["role"]
+        return hand["role"], {"origin": "hand", "author": "Claude (PublicDataToolkit Task 82)", "date": "2026-12-02",
+                              "note": hand["note"]}
+    rule = {"origin": "rule", "rule": "atus_role", "rule_version": RULE_VERSION}
     if rec.get("measure") == "identifier":
-        return "identifier"
+        return "identifier", {**rule, "note": "A key of the file."}
     if name in reps:
-        return "design"
+        return "design", {**rule, "note": "A replicate weight (Repl0325_info.txt)."}
     if rec.get("measure") == "weight":
-        return "weight"
-    if re.fullmatch(r"t\d{6}", name) or (len(name) > 1 and name[1] == "R"):
-        return "recode"
-    if rec.get("questions") or name[:2] == "TE" or name[0] == "P":
-        return "answer"
+        return "weight", {**rule, "note": "A final weight."}
+    if re.fullmatch(r"t\d{6}", name):
+        return "recode", {**rule, "note": "An activity column: BLS's total minutes on the activity, from the diary."}
+    if len(name) > 1 and name[1] == "R":
+        return "recode", {**rule, "note": "BLS's naming conventions: a second letter R is a recode, \"calculated by "
+                                          "the processing system from a combination of other variables\"."}
+    if rec.get("questions"):
+        return "answer", {**rule, "note": "The dictionary's description is the question."}
+    if name[:2] == "TE" or name[0] == "P":
+        return "answer", {**rule, "note": "BLS's naming conventions: an edited (E) or CPS person (P) variable, the "
+                                          "value collected, or allocated where it was blank, don't know or refused."}
     if name[0] == "G":
-        return "administrative"
+        return "administrative", {**rule, "note": "BLS's naming conventions: a CPS geography variable, the "
+                                                  "household's location."}
     raise SystemExit(f"atus_role: no rule or hand role for {rec['table']} {name}; add it to slice.yaml's roles")
 
 
@@ -530,7 +539,7 @@ def main():
                                           "note": "The lexicon's first-tier category: the summary's activity columns "
                                                   "whose codes start with these two digits."}})
         for rec in records:
-            rec["role"] = atus_role(rec, spec, reps)
+            rec["role"], rec["provenance"]["fields"]["role"] = atus_role(rec, spec, reps)
         write_jsonl(META / "releases" / release / table / "variables.jsonl", records)
         total += len(records)
     write_jsonl(META / "code_lists.jsonl", lists)
