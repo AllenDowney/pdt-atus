@@ -21,6 +21,8 @@ Where each field comes from (STANDARD.md §3):
 - codes a note declares ("-4 (Hours vary) is also valid for TEHRUSLT"): rule atus_codes_from_notes
 - measure: build/slice.yaml (hand)
 - role: rule atus_role, from BLS's naming conventions, or build/slice.yaml's `roles` (hand)
+- imputed: rule atus_allocated, where a dictionary lists an allocation flag for the variable ("TXLFS
+  TELFS: allocation flag"; most are on the single-year files only), or build/slice.yaml's `imputed` (the User's Guide)
 - code lists (metadata/code_lists.jsonl): the 2003-2025 coding lexicon, lexiconnoex0325.pdf:
   6-digit codes, second-tier and first-tier codes, labels, and its Notes column (read by
   position: build/atus_lexicon.py); tier 50, "Data Codes", typed missing by rule atus_data_codes
@@ -85,6 +87,34 @@ def dictionaries():
     out = {n: (e, CPS_DOC) for n, e in cps.items()}
     out.update({n: (e, INT_DOC) for n, e in interview.items() if n.startswith("T") or n not in out})
     return out
+
+
+def allocated():
+    """{name: source id} for the variables a dictionary lists an allocation flag for. The interview
+    dictionary: an edited variable's value differs from the collected one "when a value is allocated or
+    imputed by the processing system", and "TXLFS  TELFS: allocation flag" (Appendices C-F, flags on the
+    single-year files) or "TRWERNAL  TRERNWA: allocation flag" (on these files) says which are."""
+    out = {}
+    for pdf, source in (("atuscpscodebk0325.pdf", CPS_DOC), ("atusintcodebk0325.pdf", INT_DOC)):
+        text = text_of(RAW / pdf).read_text(errors="replace")
+        for m in re.finditer(r"\b([A-Z][A-Z0-9]+): *allocation flag", text):
+            out[m.group(1)] = source
+    return out
+
+
+def atus_imputed(rec, spec, flagged):
+    """Provenance for `imputed: true` (STANDARD.md §4.1), or None: build/slice.yaml's `imputed` (the User's
+    Guide, entered by hand), else rule atus_allocated."""
+    name = rec["name"]
+    hand = (spec.get("imputed") or {}).get(name)
+    if hand:
+        return {"origin": "publisher", "source": "atus-users-guide", "location": hand["location"], "note": hand["note"]}
+    if name in flagged:
+        return {"origin": "rule", "rule": "atus_allocated", "rule_version": RULE_VERSION, "source": flagged[name],
+                "note": f"The dictionary lists an allocation flag for {name}: a value is allocated or imputed where "
+                        "the answer was blank, don't know or refused"
+                        + (", by CPS allocation rules." if flagged[name] == CPS_DOC else ".")}
+    return None
 
 
 # ---------------------------------------------------------------- the lexicon
@@ -486,6 +516,7 @@ def main():
     spec = yaml.safe_load((ROOT / "build" / "slice.yaml").read_text())
     release = spec["release"]
     docs = dictionaries()
+    flagged = allocated()
     lists, lex, tier1, lexicon_problems = code_lists(spec)
     by_id = {cl["id"]: cl for cl in lists}
     report, problems, total, groups = [], [], 0, []
@@ -540,6 +571,9 @@ def main():
                                                   "whose codes start with these two digits."}})
         for rec in records:
             rec["role"], rec["provenance"]["fields"]["role"] = atus_role(rec, spec, reps)
+            imputed = atus_imputed(rec, spec, flagged)
+            if imputed:
+                rec["imputed"], rec["provenance"]["fields"]["imputed"] = True, imputed
         write_jsonl(META / "releases" / release / table / "variables.jsonl", records)
         total += len(records)
     write_jsonl(META / "code_lists.jsonl", lists)

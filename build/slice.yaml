@@ -110,3 +110,9 @@ roles:
   TUSTOPTIME: {role: answer, note: "When the activity stopped, as the respondent reported it in the diary."}
   TUACTDUR24: {role: recode, note: "Computed from the start and stop times: \"Duration of activity in minutes (last activity truncated at 4:00 a.m.)\"."}
   TEHRUSLT: {role: recode, note: "BLS's description: \"total hours usually worked per week (sum of TEHRUSL1 and TEHRUSL2)\"."}
+
+# Imputed (STANDARD.md §4.1), entered by hand from BLS's User's Guide, for a variable the guide says BLS
+# allocates but whose allocation flag the dictionaries don't list; the rest are rule atus_allocated.
+# Added 2026-12-03 (Task 82).
+imputed:
+  TESPEMPNOT: {location: "§6.4, Spouse/unmarried partner employment status; Table 6.3", note: "If the information is incomplete, \"longitudinal allocation is used to assign values from CPS\", or allocations based on the spouse's age; Table 6.3 gives its imputation rate (under 1 percent)."}
