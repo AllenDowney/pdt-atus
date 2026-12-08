@@ -32,6 +32,7 @@ tables:
       TRTFAMILY: continuous
       TUELDER: categorical
       TRTEC: continuous
+      TRNUMHOU: count
   summary:
     member: atussum_0325.dat
     variables:

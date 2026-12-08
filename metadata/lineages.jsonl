@@ -171,6 +171,7 @@
 {"name": "TEHRUSLT", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TEHRUSLT"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
 {"name": "TELFS", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TELFS"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
 {"name": "TRERNWA", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TRERNWA"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
+{"name": "TRNUMHOU", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TRNUMHOU"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
 {"name": "TRTALONE", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TRTALONE"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
 {"name": "TRTEC", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TRTEC"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}
 {"name": "TRTFAMILY", "table": "respondent", "members": [{"release": "2003-2025", "table": "respondent", "name": "TRTFAMILY"}], "origin": {"origin": "rule", "rule": "lineage_names", "rule_version": "0.1"}}

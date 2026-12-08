@@ -1,6 +1,6 @@
 {
  "pdt_version": "0.5.0",
- "inputs_sha256": "72e1bb515a33cd36efcd230aec630d68633dba733823d909e91258027dd5d384",
+ "inputs_sha256": "6babbe0bf930579172d923d27acbac59e9f4ca9b16f6a319017f641ac56aec40",
  "generator_sha256": "276a2da125e2647666ed14e612f61b59be0d6f81dacd0925714bc994e39c11ca",
  "dataset": "atus",
  "max_tokens": 20000,
@@ -20,22 +20,22 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 15,
+   "n_in_scope": 16,
    "rule_versions": {},
    "notes": [],
-   "count": 15,
+   "count": 16,
    "files": [
     {
      "path": "shards/table/2003-2025-respondent.jsonl",
      "form": "jsonl",
-     "variables": 15,
-     "tokens": 4990
+     "variables": 16,
+     "tokens": 5225
     },
     {
      "path": "shards/table/2003-2025-respondent.txt",
      "form": "txt",
-     "variables": 15,
-     "tokens": 1114
+     "variables": 16,
+     "tokens": 1153
     }
    ]
   },
@@ -215,7 +215,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 12,
@@ -248,7 +248,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 32,
@@ -281,7 +281,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 33,
@@ -314,7 +314,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 37,
@@ -347,7 +347,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 20,
@@ -380,7 +380,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 18,
@@ -413,7 +413,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 11,
@@ -446,7 +446,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 26,
@@ -479,7 +479,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 18,
@@ -512,7 +512,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 12,
@@ -545,7 +545,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 5,
@@ -578,7 +578,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 31,
@@ -611,7 +611,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 77,
@@ -650,7 +650,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 6,
@@ -683,7 +683,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 24,
@@ -716,7 +716,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 9,
@@ -749,7 +749,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 53,
@@ -782,7 +782,7 @@
    "releases": [
     "2003-2025"
    ],
-   "n_in_scope": 641,
+   "n_in_scope": 642,
    "rule_versions": {},
    "notes": [],
    "count": 7,

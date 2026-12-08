@@ -2,7 +2,7 @@
 
 Metadata for the [American Time Use Survey (ATUS)](https://www.bls.gov/tus/), built to the [PublicDataToolkit](https://github.com/AllenDowney/PublicDataToolkit) standard.
 
-**Status:** a slice of BLS's 2003–2025 multi-year files: 641 records in four tables, and the activity coding lexicon as three shared code lists. Built locally; the terms are decided (everything ships), but nothing is published yet.
+**Status:** a slice of BLS's 2003–2025 multi-year files: 642 records in four tables, and the activity coding lexicon as three shared code lists. Built locally; the terms are decided (everything ships), but nothing is published yet.
 
 <!-- The sections below are required, in this order (STANDARD.md §2.3; pdt check C11). Replace each placeholder. -->
 
