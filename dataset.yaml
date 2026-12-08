@@ -49,6 +49,13 @@ releases:
   kind: cumulative
   label: ATUS 2003-2025 multi-year microdata files
   status: current
+  repo_note: >-
+    2025 has no diary days in October: the respondent file has 443 to 688 diaries in each other month of 2025
+    and none in October (TUMONTH and TUDIARYDATE, counted 2026-12-08). BLS's User's Guide (September 2026, page
+    16) says "In 2013 and 2025, a government shutdown resulted in a higher percentage of days on which the data
+    were not collected" and points to https://www.bls.gov/tus/notices/2026/october2025shutdown.htm. October 2013
+    has fewer diaries (649) but isn't empty. In 2025 November and December carry 11.6% and 13.7% of the final weight
+    (TUFNWGTP), against 8.1% each in 2024; a 2025 estimate from January-September only is a check (pdt-atus #4).
   sources:
   - atus-0325-respondent
   - atus-0325-summary
